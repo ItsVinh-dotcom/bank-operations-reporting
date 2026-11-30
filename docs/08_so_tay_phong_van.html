@@ -1,0 +1,346 @@
+<title>Sổ tay phỏng vấn DLB</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: sổ tay hai cột — mục lục dính bên trái, nội dung dạng "sổ cái" bên phải; một cột trên điện thoại */
+:root{
+  --bg:#F3F6F5; --surface:#FFFFFF; --ink:#14211D; --muted:#55645F; --line:#D5DEDA;
+  --accent:#0E6A5B; --accent-soft:#E1EFEB; --flag:#A8641A; --flag-soft:#F6EBDD; --bad:#A23B3B;
+  --f-display:"Be Vietnam Pro",system-ui,"Segoe UI",sans-serif;
+  --f-body:"Be Vietnam Pro",system-ui,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1614; --surface:#16201D; --ink:#E4ECE9; --muted:#9AAAA4; --line:#2A3833;
+  --accent:#5CC2AD; --accent-soft:#16332D; --flag:#E0A35C; --flag-soft:#33281A; --bad:#E07B7B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1614; --surface:#16201D; --ink:#E4ECE9; --muted:#9AAAA4; --line:#2A3833;
+  --accent:#5CC2AD; --accent-soft:#16332D; --flag:#E0A35C; --flag-soft:#33281A; --bad:#E07B7B; color-scheme:dark}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 80px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;font-size:14px}
+nav.toc .label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+nav.toc ol{list-style:none;padding:0;margin:0;display:grid;gap:2px;counter-reset:t}
+nav.toc li{counter-increment:t}
+nav.toc a{display:flex;gap:10px;padding:6px 10px;border-radius:6px;color:var(--ink);text-decoration:none}
+nav.toc a::before{content:counter(t);font-family:var(--f-mono);font-size:12px;color:var(--muted);min-width:14px;padding-top:2px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--accent-soft);outline:none}
+main{min-width:0;display:grid;gap:64px}
+header.hero{display:grid;gap:14px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(30px,4.4vw,46px);line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-family:var(--f-display);font-weight:700;font-size:26px;line-height:1.25;margin:0 0 6px;text-wrap:balance}
+h3{font-size:17px;font-weight:700;margin:0}
+p{margin:0;max-width:68ch}
+.lede{font-size:18px;color:var(--muted);max-width:62ch}
+section{display:grid;gap:18px;scroll-margin-top:24px}
+.sec-head{display:grid;gap:4px;border-top:2px solid var(--ink);padding-top:14px}
+.sec-head .no{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+code,.mono{font-family:var(--f-mono);font-size:.86em}
+code{background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* Callouts */
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:14px 18px;border-radius:0 8px 8px 0;max-width:72ch}
+.warn{border-left:3px solid var(--flag);background:var(--flag-soft);padding:14px 18px;border-radius:0 8px 8px 0;max-width:72ch}
+.note p+p,.warn p+p{margin-top:8px}
+
+/* Pitch */
+.pitch{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 24px;display:grid;gap:12px}
+.pitch .q{font-size:17px;line-height:1.7}
+.pitch .tag{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+/* Money flow */
+.flow{display:grid;grid-template-columns:1fr auto 1.1fr auto 1fr;align-items:center;gap:10px}
+.flow .box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center;display:grid;gap:4px}
+.flow .box.bank{border:2px solid var(--accent)}
+.flow .box b{font-size:15px}
+.flow .box span{font-size:13px;color:var(--muted)}
+.flow .arr{font-family:var(--f-mono);color:var(--muted);font-size:12px;text-align:center;line-height:1.3}
+.flow .arr::after{content:"⟶";display:block;font-size:22px;color:var(--accent)}
+
+/* Balance sheet T-account */
+.tacct{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.tacct>div{padding:16px 18px;display:grid;gap:8px;align-content:start}
+.tacct>div+div{border-left:2px solid var(--ink)}
+.tacct .h{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:6px}
+.tacct .row{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.tacct .row .num{color:var(--accent);font-weight:600}
+.tacct .dim{color:var(--muted);font-style:italic}
+
+/* Tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--bg)}
+tr:last-child td{border-bottom:none}
+td.k{font-weight:600;white-space:nowrap}
+
+/* Grid of cards */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:8px;align-content:start}
+.card .src{font-size:13px;color:var(--muted)}
+.chip{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);letter-spacing:.02em}
+.chip.gap{background:var(--flag-soft);color:var(--flag)}
+
+/* Story steps */
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.steps li:last-child{border-bottom:none}
+.steps .t{font-family:var(--f-mono);font-size:12px;color:var(--muted);padding-top:3px}
+.steps .b{display:grid;gap:6px}
+.steps .say{font-size:15px;color:var(--muted)}
+
+/* Flashcards */
+.cards{display:grid;gap:10px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0}
+summary{cursor:pointer;padding:14px 18px;font-weight:600;list-style:none;display:flex;gap:12px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font-family:var(--f-mono);color:var(--accent);font-weight:700;min-width:12px}
+details[open] summary::before{content:"–"}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:10px}
+details .ans{padding:0 18px 16px 42px;display:grid;gap:8px;font-size:15px}
+details .ans ul{margin:0;padding-left:18px}
+.qgroup{display:grid;gap:10px}
+.qgroup h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:6px}
+
+ul.tight{margin:0;padding-left:20px;display:grid;gap:4px;max-width:70ch}
+
+@media (max-width:860px){
+  .wrap{grid-template-columns:1fr;gap:28px;padding-block:24px 60px}
+  nav.toc{position:static}
+  nav.toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid2{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
+  .flow .arr::after{content:"↓"}
+  .tacct{grid-template-columns:1fr}
+  .tacct>div+div{border-left:none;border-top:2px solid var(--ink)}
+  .steps li{grid-template-columns:1fr;gap:4px}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="Mục lục">
+  <div class="label">Mục lục</div>
+  <ol>
+    <li><a href="#pitch">Câu giới thiệu</a></li>
+    <li><a href="#bank">Ngân hàng kiếm tiền ra sao</a></li>
+    <li><a href="#data">Từng bảng dữ liệu là gì</a></li>
+    <li><a href="#kpi">6 chỉ số phải thuộc</a></li>
+    <li><a href="#mis">MIS là làm gì</a></li>
+    <li><a href="#map">Dự án chứng minh điều gì</a></li>
+    <li><a href="#story">Kịch bản 5 phút</a></li>
+    <li><a href="#qa">Tự kiểm tra</a></li>
+    <li><a href="#gaps">Nên bổ sung</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="eyebrow">Ôn tập phỏng vấn · Chuyên viên Quản trị dữ liệu MIS</div>
+  <h1>Hiểu nghiệp vụ đằng sau dự án Ngân hàng Đông Lam</h1>
+  <p class="lede">Đọc theo thứ tự từ trên xuống. Phần 2–4 giúp bạn hiểu nghiệp vụ, phần 5–6 nối dự án với công việc MIS, phần 7–8 để luyện nói. Mọi con số lấy tại ngày 31/08/2026 trong dữ liệu của dự án.</p>
+</header>
+
+<!-- 1 -->
+<section id="pitch">
+  <div class="sec-head"><span class="no">01</span><h2>Câu giới thiệu dự án</h2></div>
+  <p>Đây là câu trả lời cho "Hãy giới thiệu dự án của bạn". Đừng mở đầu bằng công cụ (Python, PostgreSQL, Power BI). Hãy mở đầu bằng <b>bài toán</b> của ngân hàng, rồi mới đến cách bạn giải.</p>
+  <div class="pitch">
+    <div class="tag">Bản 30 giây</div>
+    <p class="q">"Em mô phỏng lại hệ thống báo cáo quản trị của một ngân hàng bán lẻ tầm trung. Mỗi đêm core banking xuất file cuối ngày, em nạp vào kho dữ liệu, <b>kiểm soát chất lượng và đối chiếu với sổ cái trước khi số liệu đến tay lãnh đạo</b>, rồi trình bày trên dashboard cho 6 nhóm người dùng, từ Ban điều hành đến khối Vận hành. Dữ liệu có cài sẵn các tình huống thật như nợ xấu tăng ở một chi nhánh, chiến dịch thẻ kém hiệu quả, file lỗi phải gửi lại, để chứng minh hệ thống phát hiện được vấn đề."</p>
+  </div>
+  <div class="pitch">
+    <div class="tag">Bản 2 phút: thêm 3 ý sau bản 30 giây</div>
+    <ul class="tight">
+      <li><b>Kiến trúc:</b> file EOD → Python ETL → PostgreSQL 4 tầng (staging → kho → mart → view báo cáo) → Power BI. Kế hoạch kinh doanh từ Excel cũng nạp vào kho để so thực hiện với kế hoạch.</li>
+      <li><b>Quyết định khó:</b> sáp nhập tỉnh 01/07/2025 làm chi nhánh và khách hàng đổi mã tỉnh. Em dùng SCD Type 2 để giữ lịch sử, báo cáo quá khứ không bị viết lại.</li>
+      <li><b>Kiểm soát:</b> 4 lớp gồm kiểm tra trailer file, 15 quy tắc chất lượng dữ liệu, đối chiếu sổ cái GL, và health check đối chiếu số giữa kho với Power BI.</li>
+    </ul>
+  </div>
+  <div class="note"><p>Ý nằm ở giữa câu 30 giây là ý quan trọng nhất với vị trí <b>quản trị dữ liệu</b>: bạn không chỉ vẽ biểu đồ, bạn đảm bảo số liệu <b>tin được</b>. Đó là chỗ bạn khác người làm BI thuần.</p></div>
+</section>
+
+<!-- 2 -->
+<section id="bank">
+  <div class="sec-head"><span class="no">02</span><h2>Ngân hàng kiếm tiền như thế nào</h2></div>
+  <p>Mọi chỉ số trong dự án đều xuất phát từ một sơ đồ đơn giản. Hiểu sơ đồ này thì bạn suy ra được ý nghĩa của gần như mọi con số.</p>
+  <div class="flow" role="img" aria-label="Khách gửi tiền, ngân hàng trả lãi thấp; ngân hàng cho vay, thu lãi cao">
+    <div class="box"><b>Người gửi tiền</b><span>cá nhân, doanh nghiệp</span></div>
+    <div class="arr">gửi tiền<br>nhận lãi thấp</div>
+    <div class="box bank"><b>Ngân hàng</b><span>lời = lãi cho vay − lãi trả người gửi<br>(gọi là NIM)</span></div>
+    <div class="arr">cho vay<br>thu lãi cao</div>
+    <div class="box"><b>Người vay</b><span>mua nhà, tiêu dùng, kinh doanh</span></div>
+  </div>
+  <p>Nhìn từ phía ngân hàng, tiền khách gửi là <b>món nợ</b> ngân hàng phải trả lại, còn tiền cho vay là <b>tài sản</b> vì sau này sẽ thu về. Vì vậy hai vế lớn nhất của bảng cân đối là:</p>
+  <div class="tacct">
+    <div>
+      <div class="h">Tài sản (tiền ngân hàng đang đưa ra)</div>
+      <div class="row"><span>Cho vay khách hàng, gọi là <b>dư nợ</b></span><span class="num">1.632 tỷ</span></div>
+      <div class="row dim"><span>Tiền mặt, tiền gửi NHNN, trái phiếu…</span><span>chưa mô phỏng</span></div>
+    </div>
+    <div>
+      <div class="h">Nguồn vốn (tiền ngân hàng đang giữ)</div>
+      <div class="row"><span>Tiền gửi khách hàng, gọi là <b>huy động</b></span><span class="num">2.169 tỷ</span></div>
+      <div class="row"><span style="padding-left:14px">trong đó CASA (không kỳ hạn)</span><span class="num">715 tỷ</span></div>
+      <div class="row dim"><span>Vốn chủ sở hữu, vay liên ngân hàng…</span><span>chưa mô phỏng</span></div>
+    </div>
+  </div>
+  <p>Từ đó ra đúng 5 câu hỏi mà ban lãnh đạo luôn hỏi. Mỗi trang dashboard trả lời một câu:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Câu hỏi của lãnh đạo</th><th>Chỉ số trả lời</th><th>Trang</th></tr></thead>
+    <tbody>
+      <tr><td>Có đủ vốn để cho vay không? Vốn rẻ hay đắt?</td><td>Tổng huy động, tỷ lệ CASA, LDR</td><td>2. Huy động</td></tr>
+      <tr><td>Cho vay có tăng không?</td><td>Dư nợ, tăng trưởng tín dụng, giải ngân</td><td>3. Tín dụng</td></tr>
+      <tr><td>Tiền cho vay có thu về được không?</td><td>Nợ nhóm 2, nợ xấu, dự phòng, ma trận chuyển nhóm</td><td>3. Rủi ro</td></tr>
+      <tr><td>Có thêm khách không? Khách có dùng sản phẩm không?</td><td>Khách mới, thẻ kích hoạt, tỷ trọng kênh số</td><td>4. Khách hàng</td></tr>
+      <tr><td>Vận hành có trơn tru không?</td><td>Uptime ATM, thời gian chờ, khiếu nại, SLA</td><td>5. Vận hành</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><p><b>Hai mẹo để nhớ lâu.</b> CASA là tài khoản thanh toán, ngân hàng gần như không trả lãi nên đây là vốn rẻ. Tiền gửi 12 tháng phải trả khoảng 5–6%/năm. Vì thế ngân hàng nào cũng muốn khách giữ nhiều tiền trong tài khoản thanh toán, và đó là lý do họ đầu tư vào app, nhận chuyển lương, miễn phí chuyển khoản.</p>
+  <p>Nợ xấu là phần cho vay có nguy cơ không thu về được. Ngân hàng phải trích một phần lợi nhuận ra để phòng trường hợp mất tiền, gọi là <b>dự phòng</b>. Nợ xấu tăng thì dự phòng tăng, lợi nhuận giảm.</p></div>
+</section>
+
+<!-- 3 -->
+<section id="data">
+  <div class="sec-head"><span class="no">03</span><h2>Từng bảng dữ liệu là nghiệp vụ gì</h2></div>
+  <p>Đây là các file core banking trong <code>data/parquet/</code>. Khi người phỏng vấn chỉ vào một bảng, bạn cần nói được nó ghi lại hoạt động nào ngoài đời.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Bảng</th><th>Ngoài đời là gì</th><th>Ai quan tâm</th></tr></thead>
+    <tbody>
+      <tr><td class="k mono">CUSTOMER</td><td>Hồ sơ khách hàng. Mỗi khách có một mã <b>CIF</b>, giống số căn cước nội bộ của ngân hàng. Một khách có thể mở nhiều tài khoản, vay, thẻ nhưng chỉ có một CIF</td><td>Bán lẻ, tuân thủ (KYC)</td></tr>
+      <tr><td class="k mono">CASA_ACCOUNT<br>CASA_BALANCE</td><td>Tài khoản thanh toán và số dư cuối ngày/tháng của nó</td><td>Nguồn vốn</td></tr>
+      <tr><td class="k mono">TERM_DEPOSIT<br>TD_BALANCE</td><td>Sổ tiết kiệm có kỳ hạn: ngày mở, kỳ hạn, lãi suất, ngày đáo hạn</td><td>Nguồn vốn</td></tr>
+      <tr><td class="k mono">LOAN<br>LOAN_BALANCE</td><td>Hợp đồng vay và dư nợ từng kỳ, kèm số ngày quá hạn, nhóm nợ, tài sản bảo đảm</td><td>Tín dụng, Quản lý rủi ro</td></tr>
+      <tr><td class="k mono">TXN</td><td>Mọi giao dịch trên tài khoản: nộp, rút, chuyển khoản, qua kênh nào (quầy, ATM, app)</td><td>Vận hành, Ngân hàng số</td></tr>
+      <tr><td class="k mono">CARD<br>CARD_TXN</td><td>Thẻ tín dụng đã phát hành và giao dịch quẹt thẻ (có mã ngành hàng MCC)</td><td>Trung tâm thẻ</td></tr>
+      <tr><td class="k mono">GL_BALANCE</td><td><b>Sổ cái</b> kế toán: số dư theo từng tài khoản kế toán và chi nhánh. Đây là "sự thật" về mặt kế toán, mọi số chi tiết phải cộng lại khớp với nó</td><td>Kế toán, MIS</td></tr>
+      <tr><td class="k mono">ATM_DAILY</td><td>Mỗi ATM mỗi ngày: số lượt rút, thời gian hoạt động, sự cố</td><td>Vận hành</td></tr>
+      <tr><td class="k mono">BRANCH_OPS</td><td>Số lượt khách tại quầy, thời gian chờ</td><td>Mạng lưới chi nhánh</td></tr>
+      <tr><td class="k mono">COMPLAINT</td><td>Khiếu nại: loại, ngày nhận, ngày đóng, có trễ hạn cam kết (SLA) không</td><td>Dịch vụ khách hàng</td></tr>
+    </tbody>
+  </table></div>
+  <div class="warn"><p><b>Khái niệm hay bị hỏi: số dư khác với phát sinh.</b> Số dư là ảnh chụp tại một thời điểm, ví dụ dư nợ ngày 31/08. Phát sinh là dòng chảy trong một khoảng thời gian, ví dụ số tiền giải ngân trong tháng 8. Chọn cả năm 2025 thì dư nợ phải lấy số ngày 31/12/2025. Cộng dư nợ của 12 tháng lại là sai. Đây là lỗi phổ biến nhất của người mới làm báo cáo ngân hàng.</p></div>
+</section>
+
+<!-- 4 -->
+<section id="kpi">
+  <div class="sec-head"><span class="no">04</span><h2>6 chỉ số phải thuộc lòng</h2></div>
+  <p>Không cần nhớ hết 77 measure. Thuộc 6 chỉ số này, kèm con số của DLB và cách đọc, là đủ để nói chuyện nghiệp vụ tự tin.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Chỉ số</th><th>Công thức</th><th>DLB</th><th>Đọc thế nào</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Tỷ lệ CASA</td><td>CASA / tổng huy động</td><td class="num">33,0%</td><td>Càng cao thì vốn càng rẻ. Bình quân ngành khoảng 21%, nhóm dẫn đầu 34–38%. DLB thuộc nhóm tốt</td></tr>
+      <tr><td class="k">LDR</td><td>Dư nợ / huy động</td><td class="num">75,3%</td><td>Dùng bao nhiêu tiền huy động để cho vay. NHNN đặt trần 85%. Quá cao thì rủi ro thanh khoản, quá thấp thì vốn nằm không</td></tr>
+      <tr><td class="k">Nợ nhóm 2</td><td>Dư nợ quá hạn 10–90 ngày / dư nợ</td><td class="num">1,79%</td><td>Chỉ số <b>cảnh báo sớm</b>: nợ nhóm 2 hôm nay có thể thành nợ xấu sau vài tháng</td></tr>
+      <tr><td class="k">Nợ xấu (NPL)</td><td>Dư nợ nhóm 3+4+5 / dư nợ</td><td class="num">1,43%</td><td>Quá hạn trên 90 ngày. Ngưỡng an toàn của ngành dưới 3%. DLB từng lên đỉnh 2,42% năm 2025</td></tr>
+      <tr><td class="k">Bao phủ nợ xấu</td><td>Dự phòng / nợ xấu</td><td class="num">71%</td><td>Đệm chống lỗ dày hay mỏng. Ngân hàng thận trọng giữ trên 100%</td></tr>
+      <tr><td class="k">% hoàn thành KH</td><td>Thực hiện / kế hoạch</td><td class="num">HĐ 103% · TD 96%</td><td>Huy động vượt kế hoạch, tín dụng chưa đạt</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Phân loại nợ 5 nhóm</b> theo số ngày quá hạn: nhóm 1 dưới 10 ngày, nhóm 2 từ 10 đến 90 ngày, nhóm 3 từ 91 đến 180 ngày, nhóm 4 từ 181 đến 360 ngày, nhóm 5 trên 360 ngày. Nhóm 3, 4, 5 gọi là <b>nợ xấu</b>. Thêm một quy tắc: nếu CIC (trung tâm thông tin tín dụng quốc gia) cho thấy khách đang ở nhóm cao hơn tại ngân hàng khác, DLB phải xếp theo nhóm cao hơn đó.</p>
+</section>
+
+<!-- 5 -->
+<section id="mis">
+  <div class="sec-head"><span class="no">05</span><h2>MIS và quản trị dữ liệu ở ngân hàng làm gì</h2></div>
+  <p>MIS (Management Information System) là bộ phận cung cấp số liệu quản trị cho lãnh đạo, thường nằm ở khối Tài chính, Kế hoạch hoặc Chiến lược. Vị trí quản trị dữ liệu MIS thường gồm các phần việc sau:</p>
+  <div class="grid2">
+    <div class="card"><h3>Báo cáo định kỳ</h3><p>Báo cáo ngày T-1, tháng, quý cho Ban điều hành và các khối. Một phần số liệu cũng đi vào báo cáo gửi NHNN.</p></div>
+    <div class="card"><h3>Chất lượng dữ liệu</h3><p>Đặt quy tắc kiểm tra, theo dõi lỗi, làm việc với đơn vị sở hữu dữ liệu nguồn để sửa tận gốc.</p></div>
+    <div class="card"><h3>Định nghĩa chỉ số thống nhất</h3><p>"Khách hàng hoạt động" phải được hiểu giống nhau ở mọi khối. Thường được ghi trong bảng thuật ngữ (business glossary) có người chịu trách nhiệm.</p></div>
+    <div class="card"><h3>Đối chiếu</h3><p>Số quản trị phải khớp với số kế toán (sổ cái). Lệch thì phải giải trình được nguyên nhân.</p></div>
+    <div class="card"><h3>Từ điển và dòng chảy dữ liệu</h3><p>Biết mỗi con số đến từ bảng nào, qua những bước biến đổi nào (data lineage).</p></div>
+    <div class="card"><h3>Kho dữ liệu và kế hoạch</h3><p>Duy trì data mart. Nạp chỉ tiêu kế hoạch để đo mức hoàn thành theo chi nhánh.</p></div>
+  </div>
+  <div class="note"><p>Các chiều chất lượng dữ liệu nên nói được tên: <b>Completeness</b> (đầy đủ), <b>Validity</b> (hợp lệ), <b>Uniqueness</b> (không trùng), <b>Consistency</b> (nhất quán), <b>Timeliness</b> (kịp thời), <b>Accuracy/Reconciliation</b> (chính xác, khớp sổ cái). Dự án của bạn có quy tắc cho cả 6 chiều.</p></div>
+</section>
+
+<!-- 6 -->
+<section id="map">
+  <div class="sec-head"><span class="no">06</span><h2>Dự án của bạn chứng minh được điều gì</h2></div>
+  <p>Ghép từng phần việc của MIS với bằng chứng cụ thể trong repo. Khi trả lời câu "bạn đã làm X chưa", hãy chỉ vào đúng file này.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Năng lực</th><th>Bằng chứng</th><th>Mức độ</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Kiểm soát chất lượng</td><td>15 quy tắc trong <code>sql/04_procedures/05_dq_checks.sql</code>, kết quả ở <code>dq.result</code> và <code>dq.issue</code>, trang 6 dashboard</td><td><span class="chip">Mạnh</span></td></tr>
+      <tr><td class="k">Đối chiếu sổ cái</td><td>Quy tắc <code>GL_RECON</code>, <code>CASA_ROLLFWD</code>. Bắt được các khoản lệch cài sẵn (ví dụ 1,85 tỷ ở CN Bình Dương 30/06/2025)</td><td><span class="chip">Mạnh</span></td></tr>
+      <tr><td class="k">Kiểm soát file nguồn</td><td>Trailer sai thì từ chối file 19/08/2026, nạp bản gửi lại <code>_R1</code></td><td><span class="chip">Mạnh</span></td></tr>
+      <tr><td class="k">Mô hình kho dữ liệu</td><td>4 tầng stg/dwh/mart/rpt, SCD2 cho chi nhánh và khách hàng, partition bảng fact</td><td><span class="chip">Mạnh</span></td></tr>
+      <tr><td class="k">Từ điển dữ liệu</td><td><code>docs/03_data_dictionary.md</code>, script <code>export_data_dictionary.py</code></td><td><span class="chip">Có</span></td></tr>
+      <tr><td class="k">Kế hoạch và thực hiện</td><td>Excel kế hoạch 2024–2026 nạp vào kho (7.200 dòng)</td><td><span class="chip">Có</span></td></tr>
+      <tr><td class="k">Định nghĩa chỉ số, người sở hữu</td><td>Có công thức trong docs, nhưng chưa có bảng thuật ngữ ghi rõ ai sở hữu chỉ số</td><td><span class="chip gap">Nên bổ sung</span></td></tr>
+      <tr><td class="k">Data lineage</td><td>Có sơ đồ luồng tổng quát, chưa có lineage từ cột nguồn đến measure</td><td><span class="chip gap">Nên bổ sung</span></td></tr>
+      <tr><td class="k">Phân quyền dữ liệu</td><td>Chưa có row-level security (ví dụ giám đốc chi nhánh chỉ thấy số của chi nhánh mình)</td><td><span class="chip gap">Nên bổ sung</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 7 -->
+<section id="story">
+  <div class="sec-head"><span class="no">07</span><h2>Kịch bản trình bày 5 phút</h2></div>
+  <p>Kể theo mạch <b>vấn đề → điều tra → hành động</b>, giống cách một chuyên viên MIS báo cáo cho sếp. Đừng đi lần lượt từng biểu đồ.</p>
+  <ol class="steps">
+    <li><span class="t">0:00</span><div class="b"><h3>Bài toán và kiến trúc</h3><p class="say">"Ngân hàng cần báo cáo T-1 mỗi sáng từ dữ liệu core banking. Đây là luồng dữ liệu em xây…" Chỉ vào sơ đồ trong README.</p></div></li>
+    <li><span class="t">0:45</span><div class="b"><h3>Tổng quan: phát hiện bất thường</h3><p class="say">"Huy động vượt kế hoạch 103%, tín dụng mới đạt 96%. Nợ xấu hiện 1,43%, nhưng giữa năm 2025 từng lên 2,42%. Vì sao?"</p></div></li>
+    <li><span class="t">2:00</span><div class="b"><h3>Điều tra nợ xấu</h3><p class="say">Trang 3, chọn năm 2025: cụm Cần Thơ, vay tiêu dùng tín chấp và hộ kinh doanh, nợ xấu cụm lên 11%. Nợ nhóm 2 lên đỉnh <b>trước</b> nợ xấu khoảng 2–3 tháng, đây là giá trị của chỉ số cảnh báo sớm. Đề xuất: siết điều kiện cho vay tín chấp tại cụm.</p></div></li>
+    <li><span class="t">3:00</span><div class="b"><h3>Chiến dịch thẻ</h3><p class="say">Q2/2025 phát hành thẻ gấp 3 lần nhưng tỷ lệ kích hoạt tụt xuống 33–45%. Đề xuất đo KPI bằng thẻ kích hoạt và có chi tiêu, không đo bằng thẻ phát hành.</p></div></li>
+    <li><span class="t">3:45</span><div class="b"><h3>Vận hành</h3><p class="say">Sự cố ATM cụm Sài Gòn tháng 9–10/2025 kéo theo khiếu nại tăng. Lỗi app tháng 3/2026.</p></div></li>
+    <li><span class="t">4:30</span><div class="b"><h3>Kết bằng chất lượng dữ liệu</h3><p class="say">"Tất cả các con số trên chỉ có giá trị nếu dữ liệu đúng. Đây là 4 lớp kiểm soát em xây, và đây là file lỗi bị chặn lại ngày 19/08." Câu kết này nối thẳng vào vị trí quản trị dữ liệu.</p></div></li>
+  </ol>
+</section>
+
+<!-- 8 -->
+<section id="qa">
+  <div class="sec-head"><span class="no">08</span><h2>Tự kiểm tra</h2></div>
+  <p>Tự trả lời thành tiếng trước, sau đó mới bấm để xem gợi ý.</p>
+
+  <div class="qgroup">
+    <h3>Nghiệp vụ</h3>
+    <div class="cards">
+      <details><summary>Vì sao CASA quan trọng với ngân hàng?</summary><div class="ans"><p>Vì gần như không phải trả lãi cho CASA, nên CASA cao thì chi phí vốn thấp và biên lãi (NIM) tốt hơn. DLB đạt 33%, cao hơn mức bình quân ngành khoảng 21%.</p></div></details>
+      <details><summary>Nợ xấu giảm từ 2,42% xuống 1,43%. Đó là tin tốt phải không?</summary><div class="ans"><p>Chưa chắc. Cần tách ra ba nguyên nhân:</p><ul><li>Thu hồi được nợ: tốt thật.</li><li>Xử lý rủi ro, tức dùng dự phòng xóa nợ khỏi bảng cân đối: nợ biến mất khỏi tỷ lệ nhưng ngân hàng đã mất tiền.</li><li>Dư nợ tăng nhanh làm mẫu số lớn lên.</li></ul><p>Ngoài ra nợ nhóm 2 đang là 1,79%, cao hơn nợ xấu, nên vẫn cần theo dõi.</p></div></details>
+      <details><summary>Tỷ lệ bao phủ 71% có đáng lo không?</summary><div class="ans"><p>Thấp hơn mức thận trọng 100%. Tuy nhiên khoảng 38% dư nợ là vay mua nhà có tài sản bảo đảm. Dự phòng cụ thể được tính trên phần dư nợ sau khi trừ giá trị tài sản bảo đảm, nên dự phòng thấp là hợp lý về mặt quy định. Đây là điểm để thảo luận, không phải lỗi.</p></div></details>
+      <details><summary>"Chạy số cuối quý" là gì? Làm sao phát hiện?</summary><div class="ans"><p>Chi nhánh vận động khách chuyển tiền vào đúng ngày chốt quý để đạt chỉ tiêu, sau đó rút ra. Trên dashboard, CASA nhích lên ở tháng 3, 6, 9, 12 rồi giảm lại. Cách khắc phục: đánh giá chi nhánh bằng <b>số dư bình quân</b> thay vì số dư cuối kỳ.</p></div></details>
+      <details><summary>Ngày nghiệp vụ khác ngày giao dịch như thế nào?</summary><div class="ans"><p>Giao dịch lúc 23h thứ Bảy có ngày giao dịch là thứ Bảy, nhưng hạch toán vào ngày làm việc kế tiếp là thứ Hai. Báo cáo tài chính dùng ngày nghiệp vụ (<code>business_date</code>). Phân tích hành vi khách hàng dùng ngày giao dịch (<code>txn_datetime</code>).</p></div></details>
+    </div>
+  </div>
+
+  <div class="qgroup">
+    <h3>Quản trị dữ liệu</h3>
+    <div class="cards">
+      <details><summary>Làm sao bạn biết số trên dashboard là đúng?</summary><div class="ans"><p>Bốn lớp kiểm soát, theo thứ tự dữ liệu đi qua:</p><ul><li>Kiểm tra trailer từng file: sai thì từ chối cả file.</li><li>15 quy tắc DQ chạy sau mỗi lô: lỗi mức cao vượt ngưỡng thì lô bị đánh FAIL.</li><li>Đối chiếu chi tiết với sổ cái GL theo chi nhánh × tài khoản kế toán.</li><li>Health check: số dòng và KPI giữa kho và Power BI phải khớp tuyệt đối.</li></ul></div></details>
+      <details><summary>Phát hiện lỗi dữ liệu thì bạn xử lý thế nào? Sửa thẳng trong kho được không?</summary><div class="ans"><p>Không nên sửa thẳng. Ghi lỗi vào <code>dq.issue</code>, cô lập bản ghi lỗi, báo cho đơn vị sở hữu dữ liệu nguồn để sửa tận gốc, và dùng file gửi lại (như trường hợp <code>_R1</code>). Sửa thẳng trong kho làm số kho khác số nguồn, và lần nạp sau lỗi sẽ quay lại.</p></div></details>
+      <details><summary>SCD Type 2 là gì? Vì sao cần ở đây?</summary><div class="ans"><p>Khi một thuộc tính thay đổi, ta không ghi đè mà thêm một dòng mới kèm ngày hiệu lực từ–đến. Khi tỉnh sáp nhập ngày 01/07/2025, 13 chi nhánh/PGD và 2.333 khách hàng đổi mã tỉnh. Nếu ghi đè, báo cáo năm 2024 sẽ hiển thị tên tỉnh mới, sai với thực tế lúc đó.</p></div></details>
+      <details><summary>Phân biệt Data Governance và Data Quality.</summary><div class="ans"><p>Data Governance là khung quản lý: ai sở hữu dữ liệu, định nghĩa chỉ số thống nhất, chính sách truy cập, quy trình xử lý thay đổi. Data Quality là một phần trong đó: đo và cải thiện độ đúng của dữ liệu. Dự án của bạn mạnh về Data Quality. Phần Governance (chủ sở hữu, phân quyền) là chỗ nên bổ sung.</p></div></details>
+      <details><summary>Một số lệch giữa báo cáo MIS và sổ cái kế toán. Bạn làm gì?</summary><div class="ans"><p>Khoanh vùng theo chi nhánh × tài khoản GL × ngày để tìm đúng chỗ lệch. Sau đó phân loại nguyên nhân: hạch toán sau giờ khóa sổ, phân loại nhóm nợ chậm một kỳ, hay chênh lệch làm tròn. Dự án có đủ cả 3 loại này. Cuối cùng giải trình với kế toán và ghi nhận lại.</p></div></details>
+    </div>
+  </div>
+
+  <div class="qgroup">
+    <h3>Câu hỏi về bản thân</h3>
+    <div class="cards">
+      <details><summary>Phần nào trong dự án là bạn tự làm?</summary><div class="ans"><p>Trả lời đúng sự thật. Repo có thư mục <code>Claude outputs/</code>, người phỏng vấn đọc kỹ sẽ thấy. Dùng AI không phải điểm trừ nếu bạn nói rõ: bạn thiết kế bài toán, dùng AI hỗ trợ viết code, và bạn hiểu, kiểm tra, sửa được từng phần. Điều cần tránh là bị hỏi sâu vào một procedure mà không giải thích được.</p></div></details>
+      <details><summary>Dữ liệu giả lập thì có giá trị gì?</summary><div class="ans"><p>Dữ liệu ngân hàng thật không thể công khai. Bộ giả lập giữ đúng tỷ lệ, cơ cấu và xu hướng theo số liệu công khai của ngành (có dẫn nguồn trong <code>docs/02_calibration.md</code>), và cài sẵn các tình huống thật để phân tích.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section id="gaps">
+  <div class="sec-head"><span class="no">09</span><h2>Nên bổ sung trước khi đi phỏng vấn</h2></div>
+  <p>Xếp theo mức đáng làm. Ba việc đầu vừa lấp lỗ hổng quản trị dữ liệu, vừa là phần <b>do chính bạn làm</b> để kể lại.</p>
+  <div class="grid2">
+    <div class="card"><span class="chip">1 · khoảng nửa ngày</span><h3>Bảng thuật ngữ chỉ số (KPI catalog)</h3><p>Mỗi chỉ số một dòng: định nghĩa, công thức, nguồn bảng, đơn vị sở hữu (ví dụ Khối Rủi ro sở hữu NPL), tần suất, ngưỡng cảnh báo. Đây là sản phẩm điển hình của quản trị dữ liệu.</p></div>
+    <div class="card"><span class="chip">2 · khoảng 1 ngày</span><h3>Phân quyền theo chi nhánh trong Power BI</h3><p>Thêm row-level security: giám đốc chi nhánh chỉ thấy số của chi nhánh mình. Đây là câu hỏi governance gần như chắc chắn được hỏi.</p></div>
+    <div class="card"><span class="chip">3 · khoảng nửa ngày</span><h3>Lineage cho 1 chỉ số</h3><p>Vẽ đường đi của "Tỷ lệ nợ xấu" từ <code>LOAN_BALANCE</code> qua stg, dwh, mart, view rpt, đến measure DAX. Một chỉ số làm kỹ tốt hơn nhiều chỉ số làm sơ sài.</p></div>
+    <div class="card"><span class="chip">4 · tùy chọn</span><h3>Báo cáo Excel T-1</h3><p>Hạng mục đang dở trong lộ trình. Nhiều phòng MIS vẫn gửi báo cáo bằng Excel hằng ngày, nên phần này rất sát công việc thật.</p></div>
+  </div>
+  <div class="warn"><p><b>Bài tập cho tuần này:</b> mở <code>sql/06_exploration/03_tin_dung.sql</code>, chạy từng truy vấn, rồi tự viết một truy vấn mới tính nợ xấu theo sản phẩm cho cụm Cần Thơ. Khi bạn tự tìm lại được câu chuyện Cần Thơ bằng SQL của mình, phần nghiệp vụ sẽ không còn mù mờ nữa, và bạn có một câu chuyện thật để kể.</p></div>
+</section>
+</main>
+</div>

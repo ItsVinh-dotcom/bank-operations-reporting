@@ -40,3 +40,10 @@ logs/
 
 # AI working notes
 Claude outputs/
+
+# Local AI / tool junk (never commit)
+Claude outputs/
+.claude/settings.local.json
+.playwright-mcp/
+desktop.ini
+~$*

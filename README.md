@@ -128,6 +128,7 @@ Số liệu Power BI khớp 100% với DWH (số dòng từng bảng và KPI ch�
 5. [Hướng dẫn chạy](docs/05_runbook.md)
 6. [Khám phá dữ liệu bằng SQL](docs/06_sql_tour.md) (bộ truy vấn trong `sql/06_exploration/`)
 7. [Power BI: mô hình dữ liệu, DAX, dashboard](docs/07_powerbi_model.md)
+8. [Sổ tay phỏng vấn](docs/08_so_tay_phong_van.html) (file HTML, tải về rồi mở bằng trình duyệt)
 
 ## Lộ trình
 
