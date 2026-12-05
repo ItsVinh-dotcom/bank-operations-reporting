@@ -10,6 +10,8 @@ table FactCardSpend
 		summarizeBy: none
 		sourceColumn: month_end
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column product_code
 		dataType: string
 		isHidden

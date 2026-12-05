@@ -10,6 +10,8 @@ table FactCardCohort
 		summarizeBy: none
 		sourceColumn: issue_month
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column product_code
 		dataType: string
 		isHidden
@@ -46,4 +48,6 @@ table FactCardCohort
 				    Data = Source{[Schema="rpt",Item="fact_card_cohort"]}[Data]
 				in
 				    Data
+
+	annotation PBI_ResultType = Table
 

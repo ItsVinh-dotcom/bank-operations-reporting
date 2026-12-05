@@ -10,6 +10,8 @@ table FactATM
 		summarizeBy: none
 		sourceColumn: report_date
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column atm_id
 		dataType: string
 		lineageTag: b208b70e-2706-4afa-b6c5-611075f8de74

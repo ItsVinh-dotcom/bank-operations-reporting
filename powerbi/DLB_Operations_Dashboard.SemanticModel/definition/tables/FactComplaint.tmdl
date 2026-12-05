@@ -23,6 +23,8 @@ table FactComplaint
 		summarizeBy: none
 		sourceColumn: received_date
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column 'Kênh tiếp nhận'
 		dataType: string
 		lineageTag: d3658f18-b2f6-4ec2-a911-103639c79652

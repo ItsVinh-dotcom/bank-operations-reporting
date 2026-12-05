@@ -10,6 +10,8 @@ table FactChannel
 		summarizeBy: none
 		sourceColumn: month_end
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column branch_code
 		dataType: string
 		isHidden

@@ -10,6 +10,8 @@ table FactDQ
 		summarizeBy: none
 		sourceColumn: business_date
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column 'Loại lô'
 		dataType: string
 		lineageTag: 9ed62035-f038-438c-a026-902ce66c9515

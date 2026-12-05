@@ -10,6 +10,8 @@ table FactDepositDaily
 		summarizeBy: none
 		sourceColumn: balance_date
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column branch_code
 		dataType: string
 		isHidden

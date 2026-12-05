@@ -11,6 +11,8 @@ table DimDate
 		summarizeBy: none
 		sourceColumn: full_date
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column Năm
 		dataType: int64
 		lineageTag: 6c85ecd9-7cde-4da9-994a-910cdb629c69
@@ -55,6 +57,8 @@ table DimDate
 		lineageTag: 1d517854-f0e4-4554-844f-b3eaa6d2aa1c
 		summarizeBy: none
 		sourceColumn: month_end
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column is_month_end
 		dataType: boolean
