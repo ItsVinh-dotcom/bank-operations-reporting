@@ -9,7 +9,7 @@ Tài liệu này giúp bạn mở database, hiểu mô hình dữ liệu và ch�
 1. Mở pgAdmin → nhập master password (nếu hỏi).
 2. Cây bên trái: *Servers → PostgreSQL 17* → nhập mật khẩu `postgres`.
 3. Mở *Databases → dlb_dwh*, chuột phải → **Query Tool**.
-4. Bấm biểu tượng thư mục (Open File) → chọn `sql/06_exploration/00_lam_quen.sql`.
+4. Bấm biểu tượng thư mục (Open File) → chọn `sql/06_exploration/00_getting_started.sql`.
 5. Bôi đen một câu truy vấn → **F5** để chạy. Kết quả hiện ở khung *Data Output* bên dưới.
 
 **Cách B: VS Code / Antigravity** (viết SQL cùng chỗ với code Python)
@@ -64,13 +64,13 @@ flowchart LR
 
 ## 3. Lộ trình khám phá (khoảng 1–2 giờ)
 
-1. `00_lam_quen.sql`: dữ liệu nằm ở đâu, ETL chạy thế nào.
-2. `01_danh_muc.sql`: mạng lưới, khách hàng, **SCD2** (chi nhánh đổi tỉnh sau sáp nhập).
-3. `02_huy_dong.sql`: CASA, chạy số cuối quý, lãi suất, thang đáo hạn.
-4. `03_tin_dung.sql`: nợ xấu, **ma trận chuyển nhóm nợ**, sự kiện Cần Thơ.
-5. `04_giao_dich_the.sql`: dịch chuyển kênh số, Tết, chiến dịch thẻ.
-6. `05_van_hanh.sql`: sự cố ATM, thời gian chờ, khiếu nại.
-7. `06_ke_hoach_chat_luong.sql`: thực hiện vs kế hoạch, chất lượng dữ liệu.
+1. `00_getting_started.sql`: dữ liệu nằm ở đâu, ETL chạy thế nào.
+2. `01_reference_data.sql`: mạng lưới, khách hàng, **SCD2** (chi nhánh đổi tỉnh sau sáp nhập).
+3. `02_deposits.sql`: CASA, chạy số cuối quý, lãi suất, thang đáo hạn.
+4. `03_lending.sql`: nợ xấu, **ma trận chuyển nhóm nợ**, sự kiện Cần Thơ.
+5. `04_card_transactions.sql`: dịch chuyển kênh số, Tết, chiến dịch thẻ.
+6. `05_operations.sql`: sự cố ATM, thời gian chờ, khiếu nại.
+7. `06_plan_and_data_quality.sql`: thực hiện vs kế hoạch, chất lượng dữ liệu.
 
 Khi chạy, ghi lại 3–5 phát hiện thú vị nhất. Chúng sẽ thành "câu chuyện" của dashboard.
 

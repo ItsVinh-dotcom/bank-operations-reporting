@@ -2,7 +2,7 @@
 
 Usage:
     1. Press Alt + PrtScn (or PrtScn) on Power BI Desktop window.
-    2. Run: python -m python.tools.save_screenshot 01_tong_quan
+    2. Run: python -m python.tools.save_screenshot 01_overview
 """
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from python.common.config import ROOT
 
 def main() -> None:
     if len(sys.argv) < 2:
-        print("Usage: python -m python.tools.save_screenshot 01_tong_quan")
+        print("Usage: python -m python.tools.save_screenshot 01_overview")
         return
 
     filename = sys.argv[1].strip()
