@@ -139,6 +139,7 @@ MONTH = col("DimDate", "Tháng (ngắn)")    # "8/26" labels; trend charts are w
 DAY = col("DimDate", "Ngày")
 BRANCH = col("DimBranch", "Chi nhánh")
 PRODUCT = col("DimProduct", "Sản phẩm")
+PRODUCT_SHORT = col("DimProduct", "Sản phẩm (ngắn)")   # for narrow bar charts
 
 
 # ----------------------------------------------------------------------------- page builder
@@ -354,9 +355,9 @@ def build_pages() -> list[Page]:
              ("Tỷ lệ bao phủ nợ xấu", "Tỷ lệ bao phủ nợ xấu", None)])
     p.chart("npl_branch", "clusteredBarChart", t1, ROW1_Y, w3, ROW_H, "Tỷ lệ nợ xấu theo chi nhánh", BRANCH,
             ["Tỷ lệ nợ xấu"], time=False, labels=True, sort_measure="Tỷ lệ nợ xấu")
-    p.chart("npl_product", "clusteredBarChart", t2, ROW1_Y, w3, ROW_H, "Tỷ lệ nợ xấu theo sản phẩm", PRODUCT,
+    p.chart("npl_product", "clusteredBarChart", t2, ROW1_Y, w3, ROW_H, "Tỷ lệ nợ xấu theo sản phẩm", PRODUCT_SHORT,
             ["Tỷ lệ nợ xấu (danh mục)"], time=False, labels=True, sort_measure="Tỷ lệ nợ xấu (danh mục)")
-    p.chart("loan_mix", "clusteredBarChart", t3, ROW1_Y, w3, ROW_H, "Dư nợ theo sản phẩm (tỷ đồng)", PRODUCT,
+    p.chart("loan_mix", "clusteredBarChart", t3, ROW1_Y, w3, ROW_H, "Dư nợ theo sản phẩm (tỷ đồng)", PRODUCT_SHORT,
             ["Dư nợ (danh mục)"], time=False, labels=True, sort_measure="Dư nợ (danh mục)")
     mw = 680
     p.matrix("migration", t1, ROW2_Y, mw, ROW_H, "Ma trận chuyển nhóm nợ (số khoản vay, cộng dồn kỳ đang lọc)",

@@ -32,6 +32,13 @@ table DimProduct
 		summarizeBy: none
 		sourceColumn: customer_type
 
+	/// Tên rút gọn cho biểu đồ thanh hẹp (rpt.dim_product.product_short_name)
+	column 'Sản phẩm (ngắn)'
+		dataType: string
+		lineageTag: 7a4b2c1d-9e8f-4a3b-8c2d-1e0f9a8b7c6d
+		summarizeBy: none
+		sourceColumn: product_short_name
+
 	partition DimProduct = m
 		mode: import
 		source =

@@ -20,7 +20,18 @@ FROM dwh.dim_date
 WHERE full_date BETWEEN DATE '2023-12-01' AND DATE '2026-08-31';
 
 CREATE OR REPLACE VIEW rpt.dim_product AS
-SELECT product_code, product_name, product_group, product_type, customer_type FROM dwh.dim_product;
+SELECT product_code, product_name, product_group, product_type, customer_type,
+       -- short label for narrow bar charts; falls back to the full name
+       CASE product_code
+            WHEN 'LN_HOUSEHOLD' THEN 'Vay hộ kinh doanh'
+            WHEN 'LN_SME_WC'    THEN 'Vay vốn lưu động DN'
+            WHEN 'LN_SME_TERM'  THEN 'Vay trung dài hạn DN'
+            WHEN 'CASA_PAY'     THEN 'TK nhận lương'
+            WHEN 'CASA_SME'     THEN 'TK thanh toán DN'
+            WHEN 'TD_COUNTER'   THEN 'Tiết kiệm tại quầy'
+            WHEN 'TD_SME'       THEN 'Tiền gửi có kỳ hạn DN'
+            ELSE product_name END AS product_short_name
+FROM dwh.dim_product;
 
 CREATE OR REPLACE VIEW rpt.fact_kpi_branch_month AS
 SELECT month_end, branch_code, casa_balance, td_balance, deposit_balance, loan_balance, loan_retail_balance,

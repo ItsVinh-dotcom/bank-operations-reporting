@@ -23,11 +23,11 @@
                       "Entity": "DimProduct"
                     }
                   },
-                  "Property": "Sản phẩm"
+                  "Property": "Sản phẩm (ngắn)"
                 }
               },
-              "queryRef": "DimProduct.Sản phẩm",
-              "nativeQueryRef": "Sản phẩm"
+              "queryRef": "DimProduct.Sản phẩm (ngắn)",
+              "nativeQueryRef": "Sản phẩm (ngắn)"
             }
           ]
         },
