@@ -209,7 +209,7 @@ Bảy sự kiện dưới đây được cài vào bộ mô phỏng. Chúng tạ
 
 ---
 
-## 8. Câu hỏi thường gặp khi phỏng vấn
+## 8. Câu hỏi thường gặp
 
 **Vì sao không cộng dư nợ các tháng lại?**
 Dư nợ là số dư tại một thời điểm. Measure lấy ngày cuối cùng trong phạm vi lọc (xem [07_powerbi_model.md](07_powerbi_model.md), mục 4.1). Chỉ các chỉ số phát sinh như giải ngân hay khách hàng mới mới cộng dồn.
