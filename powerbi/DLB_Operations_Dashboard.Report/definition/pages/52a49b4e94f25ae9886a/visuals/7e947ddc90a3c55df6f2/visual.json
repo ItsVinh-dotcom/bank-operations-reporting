@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "7e947ddc90a3c55df6f2",
   "position": {
     "x": 745,
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "DimDate.Tháng (ngắn)",
-              "nativeQueryRef": "Tháng (ngắn)",
-              "active": true
+              "nativeQueryRef": "Tháng (ngắn)"
             }
           ]
         },
@@ -126,6 +125,19 @@
               "expr": {
                 "Literal": {
                   "Value": "0L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "lineChartType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'straight'"
                 }
               }
             }

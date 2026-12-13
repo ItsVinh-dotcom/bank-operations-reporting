@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "80d0bdad32a87c46dc2c",
   "position": {
     "x": 216,
@@ -166,7 +166,7 @@
             "autoSizeColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -219,7 +219,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "116.16257978393719D"
+                  "Value": "128.5D"
                 }
               }
             }
@@ -233,7 +233,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "80.1D"
+                  "Value": "77.1D"
                 }
               }
             }
@@ -247,7 +247,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "66.7D"
+                  "Value": "64.3D"
                 }
               }
             }
@@ -261,7 +261,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "80.1D"
+                  "Value": "77.1D"
                 }
               }
             }
@@ -275,7 +275,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "66.7D"
+                  "Value": "64.3D"
                 }
               }
             }
@@ -289,7 +289,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "57.8D"
+                  "Value": "55.7D"
                 }
               }
             }

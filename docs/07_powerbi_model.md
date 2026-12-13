@@ -95,7 +95,7 @@ Một số bảng không nối với DimBranch vì dữ liệu gốc không có 
 
 ## 4. Measure DAX
 
-Có 77 measure, nằm trong bảng `_Measures` và chia theo thư mục:
+Có 80 measure, nằm trong bảng `_Measures` và chia theo thư mục:
 
 | Thư mục | Nội dung |
 |---|---|
@@ -210,7 +210,7 @@ Khung chung của mọi trang: thanh bên trái (tên ngân hàng, bộ lọc N�
 | 2. Huy động | Tổng huy động, CASA, Có kỳ hạn, Tỷ lệ CASA, Tăng trưởng YoY, % KH | Cơ cấu huy động; tỷ lệ CASA (chạy số cuối quý); số dư theo ngày; bảng theo chi nhánh |
 | 3. Tín dụng & Rủi ro | Dư nợ, TT tín dụng YTD, Nợ xấu, Tỷ lệ nợ xấu, Nhóm 2, Bao phủ | Nợ xấu theo chi nhánh / sản phẩm; dư nợ theo sản phẩm; ma trận chuyển nhóm; giải ngân mới |
 | 4. Khách hàng, Thẻ & Kênh | KH hoạt động, KH mới, Kênh số, Thẻ phát hành, Kích hoạt, Chi tiêu | Cơ cấu giao dịch theo kênh; chiến dịch thẻ; chi tiêu theo ngành hàng; tỷ trọng kênh số |
-| 5. Vận hành | Uptime, Sự cố ATM, Khiếu nại, SLA, Xử lý TB, Chờ TB | Uptime theo tháng; rút tiền ATM; khiếu nại theo tháng / loại; thời gian chờ theo chi nhánh |
+| 5. Vận hành | Uptime, Sự cố ATM, Khiếu nại, SLA, Xử lý TB, Chờ TB | Uptime theo tháng; rút tiền ATM; khiếu nại theo tháng (3 nhóm: ATM, lỗi ứng dụng, loại khác) và theo loại; thời gian chờ theo chi nhánh |
 | 6. Chất lượng dữ liệu | Bản ghi kiểm tra, Lỗi, Tỷ lệ lỗi, Lô FAIL | Bảng 15 quy tắc; lỗi theo chiều chất lượng; lỗi theo tháng |
 
 Ảnh chụp từng trang: `docs/images/`. Cách đọc từng biểu đồ và các câu chuyện nghiệp vụ: [00_business_context.md](00_business_context.md).

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "6ae9257ba38afc3c2061",
   "position": {
     "x": 12,
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "DimBranch.Vùng",
-              "nativeQueryRef": "Vùng",
-              "active": true
+              "nativeQueryRef": "Vùng"
             }
           ]
         }

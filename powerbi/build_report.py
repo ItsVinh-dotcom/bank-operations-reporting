@@ -233,7 +233,7 @@ class Page:
 
     # ---- charts
     def chart(self, key, vtype, x, y, w, h, title, category, values=(), series=None, y2=(), time=True,
-              labels=False, sort_measure=None, legend=None, window="Hiển thị 13 tháng"):
+              labels=False, sort_measure=None, legend=None, window="Hiển thị 13 tháng", colors=None):
         q = {"Category": {"projections": [category]}}
         if values:
             q["Y"] = {"projections": [meas(v) for v in values]}
@@ -242,10 +242,15 @@ class Page:
         if series:
             q["Series"] = {"projections": [series]}
         obj = dict(AX_TIME if time else AX_CAT)
+        if vtype in ("lineChart", "lineClusteredColumnComboChart"):
+            obj["lineStyles"] = props(lineChartType="straight")   # straight lines: no smoothing overshoot
         multi = len(values) + len(y2) > 1 or series is not None
         obj.update(LEGEND_TOP if (legend if legend is not None else multi) else LEGEND_OFF)
         if labels:
             obj.update(LABELS)
+        if colors:  # fixed colour per measure
+            obj["dataPoint"] = [{"properties": {"fill": color(c)}, "selector": {"metadata": f"{M}.{m}"}}
+                                for m, c in colors.items()]
         if sort_measure:
             sort = sort_def(meas(sort_measure), "Descending")
         else:
@@ -256,7 +261,7 @@ class Page:
     def table(self, key, x, y, w, h, title, spec, sort_measure=None):
         """spec = [(projection, header, relative_width), ...]; widths are scaled to fill the visual exactly,
         so the table never needs a horizontal scrollbar."""
-        avail = w - 34                      # inner padding + vertical scrollbar
+        avail = w - 52                      # inner padding + vertical scrollbar (measured in Power BI Desktop)
         total = sum(r for _, _, r in spec)
         proj, widths = [], []
         for pr, header, rel in spec:
@@ -394,8 +399,11 @@ def build_pages() -> list[Page]:
     p.chart("atm_wd", "clusteredColumnChart", x2, ROW1_Y, w2, ROW_H, "Lượt rút tiền ATM (tăng vọt trước Tết)", MONTH,
             ["Lượt rút tiền ATM"])
     hw = (w2 - GAP) // 2
-    p.chart("complaint_month", "columnChart", x1, ROW2_Y, w2, ROW_H, "Khiếu nại theo tháng và loại", MONTH,
-            ["Số khiếu nại"], series=col("FactComplaint", "Loại khiếu nại"))
+    # 3 groups instead of 10 types: the two incidents named in the subtitle stand out, the legend fits
+    p.chart("complaint_month", "columnChart", x1, ROW2_Y, w2, ROW_H, "Khiếu nại theo tháng: sự cố ATM và lỗi ứng dụng",
+            MONTH, ["Khiếu nại loại khác", "Khiếu nại ATM không nhận tiền", "Khiếu nại lỗi ứng dụng"],
+            colors={"Khiếu nại loại khác": "#B8B8B8", "Khiếu nại ATM không nhận tiền": NAVY,
+                    "Khiếu nại lỗi ứng dụng": RED})
     p.chart("complaint_type", "clusteredBarChart", x2, ROW2_Y, hw, ROW_H, "Khiếu nại theo loại",
             col("FactComplaint", "Loại khiếu nại"), ["Số khiếu nại"], time=False, labels=True,
             sort_measure="Số khiếu nại")

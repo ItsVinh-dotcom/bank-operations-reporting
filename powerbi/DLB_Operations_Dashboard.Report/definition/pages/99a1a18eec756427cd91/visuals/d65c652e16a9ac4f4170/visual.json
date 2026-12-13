@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "d65c652e16a9ac4f4170",
   "position": {
     "x": 216,
@@ -27,26 +27,7 @@
                 }
               },
               "queryRef": "DimDate.Tháng (ngắn)",
-              "nativeQueryRef": "Tháng (ngắn)",
-              "active": true
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "FactComplaint"
-                    }
-                  },
-                  "Property": "Loại khiếu nại"
-                }
-              },
-              "queryRef": "FactComplaint.Loại khiếu nại",
-              "nativeQueryRef": "Loại khiếu nại"
+              "nativeQueryRef": "Tháng (ngắn)"
             }
           ]
         },
@@ -60,11 +41,39 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Số khiếu nại"
+                  "Property": "Khiếu nại loại khác"
                 }
               },
-              "queryRef": "_Measures.Số khiếu nại",
-              "nativeQueryRef": "Số khiếu nại"
+              "queryRef": "_Measures.Khiếu nại loại khác",
+              "nativeQueryRef": "Khiếu nại loại khác"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Khiếu nại ATM không nhận tiền"
+                }
+              },
+              "queryRef": "_Measures.Khiếu nại ATM không nhận tiền",
+              "nativeQueryRef": "Khiếu nại ATM không nhận tiền"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Khiếu nại lỗi ứng dụng"
+                }
+              },
+              "queryRef": "_Measures.Khiếu nại lỗi ứng dụng",
+              "nativeQueryRef": "Khiếu nại lỗi ứng dụng"
             }
           ]
         }
@@ -176,6 +185,62 @@
             }
           }
         }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#B8B8B8'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Khiếu nại loại khác"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0B3C5D'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Khiếu nại ATM không nhận tiền"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#C0392B'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Khiếu nại lỗi ứng dụng"
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -192,7 +257,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Khiếu nại theo tháng và loại'"
+                  "Value": "'Khiếu nại theo tháng: sự cố ATM và lỗi ứng dụng'"
                 }
               }
             },

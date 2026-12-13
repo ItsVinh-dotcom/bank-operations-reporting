@@ -313,6 +313,21 @@ table _Measures
 		displayFolder: 4. Vận hành
 		lineageTag: e2deaa56-f04b-467b-95f7-3971bbba69fd
 
+	measure 'Khiếu nại ATM không nhận tiền' = CALCULATE ( [Số khiếu nại], FactComplaint[Loại khiếu nại] = "ATM không nhận được tiền" )
+		formatString: #,##0 "vụ"
+		displayFolder: 4. Vận hành
+		lineageTag: 3c1e7a52-6d0b-4f8e-a1c2-5b9d0e4f7a11
+
+	measure 'Khiếu nại lỗi ứng dụng' = CALCULATE ( [Số khiếu nại], FactComplaint[Loại khiếu nại] = "Lỗi ứng dụng" )
+		formatString: #,##0 "vụ"
+		displayFolder: 4. Vận hành
+		lineageTag: 4d2f8b63-7e1c-4a9f-b2d3-6c0e1f5a8b22
+
+	measure 'Khiếu nại loại khác' = [Số khiếu nại] - [Khiếu nại ATM không nhận tiền] - [Khiếu nại lỗi ứng dụng]
+		formatString: #,##0 "vụ"
+		displayFolder: 4. Vận hành
+		lineageTag: 5e3a9c74-8f2d-4b0a-c3e4-7d1f2a6b9c33
+
 	measure 'Tỷ lệ vi phạm SLA' = DIVIDE ( SUM ( FactComplaint[is_sla_breached] ), CALCULATE ( COUNTROWS ( FactComplaint ), FactComplaint[status] = "CLOSED" ) )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: 4. Vận hành

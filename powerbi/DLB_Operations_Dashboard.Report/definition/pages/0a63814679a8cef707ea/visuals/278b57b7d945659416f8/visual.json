@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "278b57b7d945659416f8",
   "position": {
     "x": 216,
@@ -13,25 +13,6 @@
     "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Columns": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "FactLoanMigration"
-                    }
-                  },
-                  "Property": "Nhóm cuối kỳ"
-                }
-              },
-              "queryRef": "FactLoanMigration.Nhóm cuối kỳ",
-              "nativeQueryRef": "Nhóm cuối kỳ",
-              "active": true
-            }
-          ]
-        },
         "Rows": {
           "projections": [
             {
@@ -46,8 +27,25 @@
                 }
               },
               "queryRef": "FactLoanMigration.Nhóm đầu kỳ",
-              "nativeQueryRef": "Nhóm đầu kỳ",
-              "active": true
+              "nativeQueryRef": "Nhóm đầu kỳ"
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactLoanMigration"
+                    }
+                  },
+                  "Property": "Nhóm cuối kỳ"
+                }
+              },
+              "queryRef": "FactLoanMigration.Nhóm cuối kỳ",
+              "nativeQueryRef": "Nhóm cuối kỳ"
             }
           ]
         },

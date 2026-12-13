@@ -73,7 +73,7 @@ Every working day, the core banking system sends end-of-day (EOD) files. Python 
 
 </details>
 
-**Main techniques:** star schema with 3 dimensions and 11 facts; 77 DAX measures (end-of-period balances, YTD/YoY by cut-off date, rolling 13-month window); units built into format strings; PBIP format, so the model and report are saved as text and tracked in Git. See [docs/07_powerbi_model.md](docs/07_powerbi_model.md).
+**Main techniques:** star schema with 3 dimensions and 11 facts; 80 DAX measures (end-of-period balances, YTD/YoY by cut-off date, rolling 13-month window); units built into format strings; PBIP format, so the model and report are saved as text and tracked in Git. See [docs/07_powerbi_model.md](docs/07_powerbi_model.md).
 
 Power BI numbers match the warehouse 100% (row counts for every table and the main KPIs). Run `python -m python.etl.health_check` and check `logs/health_check.txt`.
 

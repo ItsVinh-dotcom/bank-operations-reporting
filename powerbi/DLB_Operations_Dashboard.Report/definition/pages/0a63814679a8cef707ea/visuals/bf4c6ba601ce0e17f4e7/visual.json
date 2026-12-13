@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "bf4c6ba601ce0e17f4e7",
   "position": {
     "x": 12,
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "DimBranch.Chi nhánh",
-              "nativeQueryRef": "Chi nhánh",
-              "active": true
+              "nativeQueryRef": "Chi nhánh"
             }
           ]
         }
